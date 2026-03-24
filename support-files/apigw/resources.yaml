@@ -1,0 +1,1539 @@
+swagger: '2.0'
+basePath: /
+info:
+  version: '0.1'
+  title: API Gateway Resources
+schemes:
+- http
+paths:
+  /gateway/package/:
+    post:
+      operationId: register_package
+      description: 注册插件包信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /gateway/package/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/process/:
+    post:
+      operationId: register_process
+      description: 注册插件信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /gateway/process/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/process_info/:
+    post:
+      operationId: register_process_info
+      description: 注册插件安装信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /gateway/process_info/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/{bk_biz_id}/tasks/:
+    post:
+      operationId: add_task
+      description: 新增任务
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /gateway/{bk_biz_id}/tasks/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/process/{process_name}/:
+    get:
+      operationId: get_process_by_name
+      description: 根据插件名获取插件信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /gateway/process/{process_name}/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/{process_name}/package/:
+    get:
+      operationId: get_package_by_name
+      description: 根据插件名获取插件包信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /gateway/{process_name}/package/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/process_info/{process_name}/:
+    get:
+      operationId: get_process_info_by_name
+      description: 根据插件名获取插件安装信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /gateway/process_info/{process_name}/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/{bk_biz_id}/tasks/{job_id}/:
+    get:
+      operationId: get_task_info
+      description: 根据id获取任务执行信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /gateway/{bk_biz_id}/tasks/{job_id}/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/{bk_biz_id}/host_status/get_host/:
+    get:
+      operationId: get_host
+      description: 根据插件获取机器信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /gateway/{bk_biz_id}/host_status/get_host/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/{bk_biz_id}/logs/{host_id}:
+    get:
+      operationId: get_log
+      description: 获取日志
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /gateway/{bk_biz_id}/logs/{host_id}
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/{bk_biz_id}/clouds/:
+    post:
+      operationId: create_cloud
+      description: 新增管控区域
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /gateway/{bk_biz_id}/clouds/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+    get:
+      operationId: get_cloud
+      description: 查询管控区域
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /gateway/{bk_biz_id}/clouds/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/hosts/:
+    get:
+      operationId: query_hosts
+      description: 获取主机信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /gateway/hosts/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/render_config_template/:
+    post:
+      operationId: plugin_render_config_template
+      description: 渲染插件配置模板
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/render_config_template/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/start_debug/:
+    post:
+      operationId: plugin_start_debug
+      description: 启动插件调试
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/start_debug/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/query_debug/:
+    get:
+      operationId: plugin_query_debug
+      description: 查询插件调试状态
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/plugin/query_debug/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/stop_debug/:
+    post:
+      operationId: plugin_stop_debug
+      description: 停止插件调试
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/stop_debug/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/create_register_task/:
+    post:
+      operationId: plugin_create_register_task
+      description: 创建插件注册任务
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/create_register_task/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/query_register_task/:
+    get:
+      operationId: plugin_query_register_task
+      description: 查询插件注册任务状态
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/plugin/query_register_task/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/info/:
+    get:
+      operationId: plugin_info
+      description: 查询插件信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/plugin/info/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/create_config_template/:
+    post:
+      operationId: plugin_create_config_template
+      description: 创建插件配置模板
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/create_config_template/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/release/:
+    post:
+      operationId: plugin_release
+      description: 发布插件包
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/release/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/release_config_template/:
+    post:
+      operationId: plugin_release_config_template
+      description: 发布插件配置模板
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/release_config_template/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/delete/:
+    post:
+      operationId: plugin_delete
+      description: 删除插件
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/delete/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/create_export_task/:
+    post:
+      operationId: plugin_create_export_task
+      description: 创建插件包导出任务
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/create_export_task/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/query_export_task/:
+    get:
+      operationId: plugin_query_export_task
+      description: 查询插件包导出任务状态
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/plugin/query_export_task/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/create/:
+    post:
+      operationId: subscription_create
+      description: 创建订阅配置
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/create/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/info/:
+    post:
+      operationId: subscription_info
+      description: 查询订阅配置信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/info/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/update/:
+    post:
+      operationId: subscription_update
+      description: 更新订阅配置
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/update/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/delete/:
+    post:
+      operationId: subscription_delete
+      description: 删除订阅配置
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/delete/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/run/:
+    post:
+      operationId: subscription_run
+      description: 执行订阅下发任务
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/run/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/task_result/:
+    post:
+      operationId: subscription_task_result
+      description: 查询订阅任务状态
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/task_result/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/switch/:
+    post:
+      operationId: subscription_switch
+      description: 启停订阅配置
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/switch/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/instance_status/:
+    post:
+      operationId: subscription_instance_status
+      description: 查询订阅实例状态
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/instance_status/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/task_result_detail/:
+    post:
+      operationId: subscription_task_result_detail
+      description: 查询订阅任务中实例的详细状态
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/task_result_detail/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /gateway/clouds/:
+    get:
+      operationId: get_clouds_by_biz
+      description: 查询业务下的管控区域列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /gateway/clouds/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/upload/:
+    post:
+      operationId: plugin_upload
+      description: 上传插件
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/upload/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/retry/:
+    post:
+      operationId: subscription_retry
+      description: 重试失败的任务
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/retry/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/revoke/:
+    post:
+      operationId: subscription_revoke
+      description: 终止正在执行的任务
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/revoke/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/collect_task_result_detail/:
+    post:
+      operationId: api_subscription_collect_task_result_detail
+      description: 采集任务执行详细结果
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/collect_task_result_detail/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/fetch_commands/:
+    post:
+      operationId: fetch_commands
+      description: 获取命令
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/fetch_commands/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/job/{job_id}/log/:
+    get:
+      operationId: get_job_log
+      description: 查询日志
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /api/job/{job_id}/log/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/job/{job_id}/details/:
+    post:
+      operationId: job_details
+      description: 查询任务详情
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /api/job/{job_id}/details/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/job/install/:
+    post:
+      operationId: job_install
+      description: 主机安装
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /api/job/install/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/job/operate/:
+    post:
+      operationId: job_operate
+      description: 主机操作
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /api/job/operate/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/ap/:
+    get:
+      operationId: ap_list
+      description: 接入点列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /api/ap/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/host/remove_host/:
+    post:
+      operationId: remove_host
+      description: 移除主机
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /api/host/remove_host/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/plugin/search/:
+    post:
+      operationId: search_host_plugin
+      description: 查询主机插件
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /api/plugin/search/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/cloud/:
+    get:
+      operationId: cloud_list
+      description: 查询管控区域
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /api/cloud/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+    post:
+      operationId: create_cloud_area
+      description: 创建管控区域
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /api/cloud/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/plugin/operate/:
+    post:
+      operationId: operate_plugin
+      description: 插件操作任务
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /api/plugin/operate/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/host/search/:
+    post:
+      operationId: list_hosts
+      description: 查询主机列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /api/host/search/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/host/biz_proxies/:
+    get:
+      operationId: list_biz_proxies
+      description: 查询业务下管控区域下Proxy主机列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /api/host/biz_proxies/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/host/proxies/:
+    get:
+      operationId: list_cloud_proxies
+      description: 查询管控区域下Proxy主机列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /api/host/proxies/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/plugin/{category}/process/:
+    get:
+      operationId: list_processes
+      description: 查询插件列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /api/plugin/{category}/process/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /api/plugin/{name}/package/:
+    get:
+      operationId: list_packages
+      description: 查询插件包列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /api/plugin/{name}/package/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/search_deploy_policy/:
+    post:
+      operationId: subscription_search_policy
+      description: 查询策略列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/search_deploy_policy/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/fetch_policy_topo/:
+    post:
+      operationId: subscription_fetch_policy_topo
+      description: 插件策略拓扑
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/fetch_policy_topo/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/check_task_ready/:
+    post:
+      operationId: subscription_check_task_ready
+      description: 插件状态检查
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/check_task_ready/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/statistic/:
+    post:
+      operationId: subscription_statistic
+      description: 获取插件统计信息
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/statistic/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/search_plugin_policy/:
+    post:
+      operationId: subscription_search_plugin_policy
+      description: 查询插件策略列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/subscription/search_plugin_policy/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/query_host_policy/:
+    get:
+      operationId: subscription_query_host_policy
+      description: 查询主机策略列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/subscription/query_host_policy/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/:
+    get:
+      operationId: plugin_list
+      description: 插件列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/plugin/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/{plugin_id}/:
+    get:
+      operationId: plugin_detail
+      description: 插件详细
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/plugin/{plugin_id}/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/{plugin_id}/history/:
+    get:
+      operationId: plugin_history
+      description: 插件包历史
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/plugin/{plugin_id}/history/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/plugin_status_operation/:
+    post:
+      operationId: plugin_status_operation
+      description: 插件状态类操作
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/plugin_status_operation/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/parse/:
+    post:
+      operationId: plugin_parse
+      description: 解析插件包
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/parse/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/plugin/package_status_operation/:
+    post:
+      operationId: package_status_operation
+      description: 插件包状态类操作
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/plugin/package_status_operation/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/healthz/:
+    get:
+      operationId: metric_list
+      description: 自监控指标检查
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/healthz/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/subscription/query_host_subscriptions/:
+    get:
+      operationId: query_host_subscriptions
+      description: 获取主机订阅列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/subscription/query_host_subscriptions/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /core/api/encrypt_rsa/fetch_public_keys/:
+    post:
+      operationId: encrypt_rsa_encrypt_rsa
+      description: 获取公钥列表
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /core/api/encrypt_rsa/fetch_public_keys/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/sync_task/create/:
+    post:
+      operationId: sync_task_create
+      description: 创建同步任务
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: post
+          path: /backend/api/sync_task/create/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []
+  /backend/api/sync_task/status/:
+    get:
+      operationId: sync_task_status
+      description: 查询同步任务状态
+      tags:
+      - nodeman
+      x-bk-apigateway-resource:
+        isPublic: true
+        allowApplyPermission: true
+        matchSubpath: false
+        backend:
+          type: HTTP
+          method: get
+          path: /backend/api/sync_task/status/
+          matchSubpath: false
+          timeout: 30
+          upstreams: {}
+          transformHeaders: {}
+        authConfig:
+          userVerifiedRequired: false
+        disabledStages: []

@@ -1,0 +1,33 @@
+---
+# 网关基本信息
+apigateway:
+  description: 蓝鲸节点管理 API
+  maintainers:
+    - admin
+  is_public: true
+
+# 环境配置
+stage:
+  name: prod
+  vars:
+    domain: ""
+  rate_limit:
+    enabled: false
+    rate:
+      requests_per_period: 200
+      period: 60
+  backends:
+    - name: default
+      config:
+        type: HTTP
+        timeout: 60
+        loadbalance: roundrobin
+        hosts:
+          - scheme: http
+            host: "{{ environ.BK_NODEMAN_HOST }}"
+            weight: 100
+
+# 版本发布信息
+release:
+  title: "bk-nodeman release"
+  comment: ""
