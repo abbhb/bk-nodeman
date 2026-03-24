@@ -29,12 +29,73 @@
 
 
 
-## apigw yaml
-> 命名：apigw.yaml
-> 
-> 作用：注册到 APIGW
+## bk-apigateway 网关创建与资源同步
 
-### 格式
+> 网关定义文件：`support-files/apigw/definition.yaml`
+>
+> 资源文件：`support-files/apigw/resources.yaml`
+>
+> 作用：创建 bk-apigateway 网关并同步资源
+
+### 环境准备
+
+在运行以下命令前，请确保以下环境变量已正确配置：
+
+| 环境变量 | 说明 |
+|---|---|
+| `BK_APIGW_NAME` | 网关名称，默认为 `bk-nodeman`，在 `config/default.py` 中配置 |
+| `BK_API_URL_TMPL` | API 网关地址模板，如 `http://bkapi.example.com/api/{api_name}` |
+| `BK_APP_CODE` | 应用 ID |
+| `BK_APP_SECRET` | 应用密钥 |
+| `BK_NODEMAN_HOST` | 节点管理后台域名，用于网关后端转发 |
+
+### 创建网关并同步资源
+
+按顺序执行以下步骤：
+
+**1. 同步网关基本信息（创建或更新网关）**
+
+```shell
+python manage.py sync_apigw_config --api-name bk-nodeman -f support-files/apigw/definition.yaml
+```
+
+**2. 同步网关环境配置**
+
+```shell
+python manage.py sync_apigw_stage --api-name bk-nodeman -f support-files/apigw/definition.yaml
+```
+
+**3. 同步网关资源**
+
+```shell
+python manage.py sync_apigw_resources --api-name bk-nodeman -f support-files/apigw/resources.yaml
+```
+
+**4. 发布版本**
+
+```shell
+python manage.py create_version_and_release_apigw --api-name bk-nodeman -f support-files/apigw/definition.yaml
+```
+
+**5. 获取并缓存网关公钥（用于 JWT 验证）**
+
+```shell
+python manage.py fetch_apigw_public_key --api-name bk-nodeman
+```
+
+### 更新资源文件
+
+当 `docs/workflows/release/api/nodeman.yaml` 有接口新增或修改时，需要同步更新 `support-files/apigw/resources.yaml`：
+
+```shell
+python manage.py generate_api_js --is_apigw_yaml -f support-files/apigw/resources.yaml
+```
+
+执行后重新运行步骤 3 和 4 完成同步。
+
+### 旧版 apigw yaml
+
+> 命名：apigw.yaml（旧格式，现已迁移到 `support-files/apigw/resources.yaml`）
 
 ```yaml
   /core/api/encrypt_rsa/fetch_public_keys/:
@@ -59,15 +120,6 @@
         isPublic: true
         matchSubpath: false
 ```
-
-### 新增方式
-
-自动生成 apigw.yaml
-```shell
-python manage.py generate_api_js --is_apigw_yaml -f docs/workflows/release/api/apigw.yaml
-```
-
-导入到 APIGW
 
 ## 前端 API modules
 > 作用：用于前端请求后台
